@@ -60,3 +60,30 @@ body {
     box-shadow: 0 0 15px var(--primary-glow);
     transform: scale(1.05);
 }
+/* --- LOGIN CARD STYLING --- */
+.auth-card {
+    background: rgba(30, 41, 59, 0.7); /* Dark semi-transparent background */
+    backdrop-filter: blur(15px);       /* The frosted glass effect */
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    width: 100%;
+    max-width: 450px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+/* Customizing the Input Fields */
+.custom-input {
+    background: rgba(15, 23, 42, 0.6) !important;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: white !important;
+}
+
+.custom-input:focus {
+    box-shadow: none;
+    border-color: #a855f7; /* Purple glow when clicked */
+    background: rgba(15, 23, 42, 0.9) !important;
+}
+
+.input-group-text {
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
