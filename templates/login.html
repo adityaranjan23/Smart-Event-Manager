@@ -1,52 +1,59 @@
-{% extends "base.html" %}
-
-{% block content %}
-<div class="container d-flex justify-content-center align-items-center" style="min-height: 80vh;">
-    
-    <div class="auth-card p-5" data-aos="zoom-in">
-        <div class="text-center mb-4">
-            <h2 class="fw-bold">Welcome Back</h2>
-            <p class="text-muted">Sign in to your Event Portal</p>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Smart Event Portal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <!-- DYNAMIC NAVBAR -->
+    <nav class="glass-navbar animate__animated animate__fadeInDown">
+        <h2 style="margin: 0;">
+            <a href="{{ url_for('home') }}" style="color: inherit; text-decoration: none;">
+                <i class="fas fa-ticket-alt" style="color: #8a2be2;"></i> Smart Event Portal
+            </a>
+        </h2>
+        <div>
+            {% if 'username' in session %}
+                <a href="{{ url_for('dashboard') }}" style="text-decoration: none; margin-right: 15px;">
+                    <button class="btn-glow" style="cursor: pointer; background: transparent; border: 1px solid #8a2be2; color: #fff;">My Tickets</button>
+                </a>
+                <a href="{{ url_for('logout') }}">
+                    <button class="btn-glow" style="cursor: pointer;">Logout</button>
+                </a>
+            {% else %}
+                <a href="{{ url_for('login') }}">
+                    <button class="btn-glow" style="cursor: pointer;">Login</button>
+                </a>
+            {% endif %}
         </div>
-        
-        {% if error %}
-        <div class="alert alert-danger" role="alert">
-            {{ error }}
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container" style="max-width: 1200px; margin: auto; padding: 20px; min-height: 80vh; display: flex; align-items: center; justify-content: center;">
+        <div style="background: rgba(255,255,255,0.05); padding: 40px; border-radius: 15px; border: 1px solid rgba(255,255,255,0.1); width: 100%; max-width: 400px; text-align: center;" class="animate__animated animate__zoomIn">
+            <h2 style="margin-bottom: 20px;">Welcome Back</h2>
+            
+            {% if error %}
+            <div style="background: rgba(255,0,0,0.2); color: #ff6b6b; padding: 10px; border-radius: 5px; margin-bottom: 20px;">
+                {{ error }}
+            </div>
+            {% endif %}
+
+            <form method="POST" action="/login">
+                <input type="text" name="username" placeholder="Username" required style="width: 100%; padding: 12px; margin-bottom: 15px; border-radius: 5px; border: 1px solid rgba(255,255,255,0.2); background: rgba(0,0,0,0.5); color: white;">
+                
+                <input type="password" name="password" placeholder="Password" required style="width: 100%; padding: 12px; margin-bottom: 20px; border-radius: 5px; border: 1px solid rgba(255,255,255,0.2); background: rgba(0,0,0,0.5); color: white;">
+                
+                <button type="submit" class="btn-glow" style="width: 100%; padding: 12px; font-size: 1.1rem; cursor: pointer;">Login</button>
+            </form>
+            
+            <p style="margin-top: 20px; color: #aaaaaa;">Don't have an account? <a href="{{ url_for('register') }}" style="color: #8a2be2; text-decoration: none;">Register here</a></p>
         </div>
-        {% endif %}
-
-        <form method="POST" action="/login">
-            <div class="mb-4">
-                <label for="username" class="form-label">Username</label>
-                <div class="input-group">
-                    <span class="input-group-text bg-transparent border-end-0 text-light"><i class="fas fa-user"></i></span>
-                    <input type="text" class="form-control custom-input border-start-0" id="username" name="username" required placeholder="Enter your username">
-                </div>
-            </div>
-            
-            <div class="mb-4">
-                <label for="password" class="form-label">Password</label>
-                <div class="input-group">
-                    <span class="input-group-text bg-transparent border-end-0 text-light"><i class="fas fa-lock"></i></span>
-                    <input type="password" class="form-control custom-input border-start-0" id="password" name="password" required placeholder="Enter your password">
-                </div>
-            </div>
-            
-            <div class="d-flex justify-content-between mb-4">
-                <div class="form-check">
-                    <input type="checkbox" class="form-check-input" id="rememberMe">
-                    <label class="form-check-label text-muted" for="rememberMe">Remember me</label>
-                </div>
-                <a href="#" class="text-info text-decoration-none">Forgot password?</a>
-            </div>
-
-            <button type="submit" class="btn btn-primary w-100 mb-3" style="background: linear-gradient(45deg, #a855f7, #6366f1); border: none; padding: 12px;">Login</button>
-            
-            <div class="text-center">
-                <small class="text-muted">Don't have an account? <a href="#" class="text-info text-decoration-none">Sign up</a></small>
-            </div>
-        </form>
     </div>
-    
-</div>
-{% endblock %}
+</body>
+</html>

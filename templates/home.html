@@ -1,35 +1,71 @@
-{% extends "base.html" %}
-{% block content %}
-    <div class="hero-section animate__animated animate__fadeIn">
-        
-        <h1 style="font-size: 3.5rem; margin-bottom: 1rem;">Experience the <span style="color: #8a2be2;">Extraordinary</span></h1>
-        <h1 style="font-size: 3.5rem; margin-bottom: 1rem;">Experience the <span style="color: #8a2be2;">Extraordinary V2</span></h1>
-        <p style="font-size: 1.2rem; color: #cccccc; max-width: 600px; margin: auto;">Discover, book, and manage your tickets for the most anticipated tech conferences and networking events around the globe.</p>
-    </div>
-    
-    <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 10px; margin-top: 3rem;">
-        <h2><i class="fas fa-calendar-alt"></i> Upcoming Events</h2>
-    </div>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home - Smart Event Portal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <!-- DYNAMIC NAVBAR -->
+    <nav class="glass-navbar animate__animated animate__fadeInDown">
+        <h2 style="margin: 0;">
+            <a href="{{ url_for('home') }}" style="color: inherit; text-decoration: none;">
+                <i class="fas fa-ticket-alt" style="color: #8a2be2;"></i> Smart Event Portal
+            </a>
+        </h2>
+        <div>
+            {% if 'username' in session %}
+                <a href="{{ url_for('dashboard') }}" style="text-decoration: none; margin-right: 15px;">
+                    <button class="btn-glow" style="cursor: pointer; background: transparent; border: 1px solid #8a2be2; color: #fff;">My Tickets</button>
+                </a>
+                <a href="{{ url_for('logout') }}">
+                    <button class="btn-glow" style="cursor: pointer;">Logout</button>
+                </a>
+            {% else %}
+                <a href="{{ url_for('login') }}">
+                    <button class="btn-glow" style="cursor: pointer;">Login</button>
+                </a>
+            {% endif %}
+        </div>
+    </nav>
 
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; margin-top: 2rem;">
-        <div class="event-card animate__animated animate__fadeInUp">
-            <h3><i class="fas fa-laptop-code" style="color: #4169e1;"></i> DevOps Summit 2026</h3>
-            <p style="color: #aaaaaa;"><i class="fas fa-map-marker-alt"></i> San Francisco, CA</p>
-            <hr style="border-color: rgba(255,255,255,0.1); margin: 15px 0;">
-            <div style="display: flex; justify-content: space-between; align-items: center;">
-                <span style="font-size: 1.3rem; font-weight: bold;">$299</span>
-                <button class="btn-glow">Book Ticket</button>
-            </div>
+    <!-- Main Content -->
+    <div class="container" style="max-width: 1200px; margin: auto; padding: 20px;">
+        <div class="hero-section animate__animated animate__fadeIn">
+            <h1 style="font-size: 3.5rem; margin-bottom: 1rem;">Experience the <span style="color: #8a2be2;">Extraordinary V2</span></h1>
+            <p style="font-size: 1.2rem; color: #cccccc; max-width: 600px; margin: auto;">Discover, book, and manage your tickets for the most anticipated tech conferences and networking events around the globe.</p>
         </div>
         
-        <div class="event-card animate__animated animate__fadeInUp" style="animation-delay: 0.2s;">
-            <h3><i class="fas fa-users" style="color: #8a2be2;"></i> Founders Meetup</h3>
-            <p style="color: #aaaaaa;"><i class="fas fa-map-marker-alt"></i> New York, NY</p>
-            <hr style="border-color: rgba(255,255,255,0.1); margin: 15px 0;">
-            <div style="display: flex; justify-content: space-between; align-items: center;">
-                <span style="font-size: 1.3rem; font-weight: bold; color: #4169e1;">Free RSVP</span>
-                <button class="btn-glow">Register</button>
+        <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 10px; margin-top: 3rem;">
+            <h2><i class="fas fa-calendar-alt"></i> Upcoming Events</h2>
+        </div>
+
+        <!-- The Events Grid -->
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; margin-top: 2rem;">
+            
+            {% for event in events %}
+            <div class="event-card animate__animated animate__fadeInUp">
+                <h3><i class="fas fa-ticket-alt" style="color: #4169e1;"></i> {{ event.name }}</h3>
+                <p style="color: #aaaaaa; margin-bottom: 5px;"><i class="fas fa-map-marker-alt"></i> {{ event.location }}</p>
+                <p style="color: #aaaaaa;"><i class="fas fa-calendar-alt"></i> {{ event.date }}</p>
+                
+                <hr style="border-color: rgba(255,255,255,0.1); margin: 15px 0;">
+                
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <span style="font-size: 1.2rem; font-weight: bold; color: #8a2be2;">{{ event.tickets }} Left</span>
+                    
+                    <form action="/book/{{ event.id }}" method="POST" style="margin: 0;">
+                        <button type="submit" class="btn-glow" style="cursor: pointer;">Book Ticket</button>
+                    </form>
+                </div>
             </div>
+            {% endfor %}
+            
         </div>
     </div>
-{% endblock %}
+</body>
+</html>
