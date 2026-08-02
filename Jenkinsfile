@@ -27,12 +27,12 @@ pipeline {
         }
 
         // --- NEW: AUTOMATED TESTING STAGE ---
-        stage('Run Basic Test') {
+     stage('Run Basic Test') {
             steps {
                 script {
                     echo "Running automated Pytest inside the container..."
-                    // Spins up a temporary container to test the Python code, then deletes the container
-                    sh "docker run --rm ${DOCKER_IMAGE}:latest pytest test_app.py"
+                    // Added 'python -m' to guarantee it finds pytest
+                    sh "docker run --rm ${DOCKER_IMAGE}:latest python -m pytest test_app.py"
                 }
             }
         }
