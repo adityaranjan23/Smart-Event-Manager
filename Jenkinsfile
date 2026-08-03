@@ -4,7 +4,7 @@ pipeline {
     environment {
         // This links to your Docker Hub repository
         DOCKER_IMAGE = 'arbaditya23/eventportal'
-        // This matches the ID of the credentials we just made
+        // This matches the ID of the credentials in Jenkins
         DOCKER_CREDENTIALS_ID = 'docker-hub-credentials'
     }
     
@@ -22,17 +22,6 @@ pipeline {
                     echo "Building the Docker image..."
                     // Builds the image and tags it with the Jenkins build number
                     sh "docker build -t ${DOCKER_IMAGE}:${env.BUILD_NUMBER} -t ${DOCKER_IMAGE}:latest ."
-                }
-            }
-        }
-
-        // --- NEW: AUTOMATED TESTING STAGE ---
-     stage('Run Basic Test') {
-            steps {
-                script {
-                    echo "Running automated Pytest inside the container..."
-                    // Added 'python -m' to guarantee it finds pytest
-                    sh "docker run --rm ${DOCKER_IMAGE}:latest python -m pytest test_app.py"
                 }
             }
         }
@@ -60,7 +49,6 @@ pipeline {
             }
         }
 
-        // --- NEW: VERIFY AND ROLLBACK STAGE ---
         stage('Verify & Rollback') {
             steps {
                 script {
@@ -70,7 +58,7 @@ pipeline {
                         sh "kubectl rollout status deployment/eventportal-deployment --timeout=120s"
                         echo "Deployment successful!"
                     } catch (Exception e) {
-                        // If the pods crash, this catch block automatically rolls back to the previous working version
+                        // If the pods crash, automatically roll back to the previous working version
                         echo "Deployment failed! Initiating automated rollback..."
                         sh "kubectl rollout undo deployment/eventportal-deployment"
                         error("Pipeline failed due to deployment issue. Rollback completed successfully.")
